@@ -10,13 +10,13 @@ export const DESIGNS = [
     // Name position and style (percent 0–100; 50 = center)
     namePosition: {
       xPercent: 50,
-      yPercent: 80,
+      yPercent: 76,
       textAlign: 'center',
       textBaseline: 'bottom',
-      fontSize: 65,
+      fontSize: 268,
       fontWeight: 'bold',
       fontFamily: 'Cairo, sans-serif',
-      color: '#b8843e',
+      color: '#ffffff',
     },
   },
   {
@@ -25,10 +25,10 @@ export const DESIGNS = [
     label: 'التصميم ٢',
     namePosition: {
       xPercent: 50,
-      yPercent: 68,
+      yPercent: 62,
       textAlign: 'center',
       textBaseline: 'bottom',
-      fontSize: 65,
+      fontSize: 178,
       fontWeight: 'bold',
       fontFamily: 'Cairo, sans-serif',
       color: '#ffffff',

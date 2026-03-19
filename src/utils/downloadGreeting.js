@@ -2,12 +2,13 @@
 const MAX_CANVAS_SIDE = 1200
 
 /**
- * Draws the greeting image and name on a canvas, then triggers download as PNG.
+ * Creates a data URL for a greeting image with a drawn name.
  * @param {string} imageUrl - URL of the greeting image (e.g. /greeting-1.png)
  * @param {string} name - User's name to draw on the image
- * @param {object} namePosition - { xPercent, yPercent, textAlign, textBaseline, fontSize, fontFamily, color }
+ * @param {object} namePosition - { xPercent, yPercent, textAlign, textBaseline, fontSize, fontFamily, color, fontWeight }
+ * @returns {Promise<string>} Data URL for the final PNG image
  */
-export async function downloadGreeting(imageUrl, name, namePosition) {
+export async function createGreetingDataUrl(imageUrl, name, namePosition) {
   const img = new Image()
   img.crossOrigin = 'anonymous'
 
@@ -49,7 +50,17 @@ export async function downloadGreeting(imageUrl, name, namePosition) {
   ctx.fillStyle = namePosition.color || '#333'
   ctx.fillText(name.trim(), x, y)
 
-  const dataUrl = canvas.toDataURL('image/png')
+  return canvas.toDataURL('image/png')
+}
+
+/**
+ * Draws the greeting image and name on a canvas, then triggers download as PNG.
+ * @param {string} imageUrl - URL of the greeting image (e.g. /greeting-1.png)
+ * @param {string} name - User's name to draw on the image
+ * @param {object} namePosition - { xPercent, yPercent, textAlign, textBaseline, fontSize, fontFamily, color, fontWeight }
+ */
+export async function downloadGreeting(imageUrl, name, namePosition) {
+  const dataUrl = await createGreetingDataUrl(imageUrl, name, namePosition)
   const link = document.createElement('a')
   link.href = dataUrl
   link.download = `ramadan-greeting-${name.trim().replace(/\s+/g, '-') || 'download'}.png`
